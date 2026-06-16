@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Event {
+  id               String   @id @default(uuid())
+  title            String
+  totalTickets     Int
+  availableTickets Int
+  version          Int      @default(0)
+  tickets          Ticket[]
+}
+
+enum TicketStatus {
+  PENDING
+  CONFIRMED
+}
+
+model Ticket {
+  id        String       @id @default(uuid())
+  eventId   String
+  userId    String
+  status    TicketStatus
+  createdAt DateTime     @default(now())
+  event     Event        @relation(fields: [eventId], references: [id])
+}
